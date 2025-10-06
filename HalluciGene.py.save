@@ -1,0 +1,75 @@
+dev filter_fastq(seqs = dict[str:str],
+                 gc_bounds: Union[tuple[int, int], int, float] = (0, 100),
+                 length_bounds = (0, 2**32): tuple / int / float,
+                 quality_threshold = 0 : int
+) -> dict:
+"""
+return dictionary of sequences filtrated by given parametres.
+Arguments:
+seqs - dict
+gc_bounds - tuples / int / float
+length_bounds - tuples / int / float
+quality_threshold - int
+returns - dict
+"""
+def run_dna_rna_tools(*args):        
+    if args[-1] == 'is_nucleic_acid':
+        for arg in args[0:-1]:
+            if set(arg) <= {'A', 'T', 'G', 'C', 'U', 'a', 't', 'g', 'c', 'u'}:
+                print('Is a nucleic acid')
+            else: print('Is not a nucleic acid')
+    if args[-1] == 'transcribe':
+        for arg in args[0:-1]:
+            arg_transcribed = ''
+            for i in range(len(arg)):
+                if arg[i] == 'A': arg_transcribed = arg_transcribed + 'U'
+                if arg[i] == 'T': arg_transcribed = arg_transcribed + 'A'
+                if arg[i] == 'C': arg_transcribed = arg_transcribed + 'G'
+                if arg[i] == 'G': arg_transcribed = arg_transcribed + 'C'
+                if arg[i] == 'a': arg_transcribed = arg_transcribed + 'u'
+                if arg[i] == 't': arg_transcribed = arg_transcribed + 'a'
+                if arg[i] == 'c': arg_transcribed = arg_transcribed + 'g'
+                if arg[i] == 'g': arg_transcribed = arg_transcribed + 'c'
+            print(arg_transcribed)
+    if args[-1] == 'reverse': 
+        for arg in args[0:-1]:
+            print(arg[::-1])   
+    if args[-1] == 'complement':
+        for arg in args[0:-1]:
+            arg_complement = ''
+            for i in range(len(arg)):
+                if arg[i] == 'A': arg_complement = arg_complement + 'T'
+                if arg[i] == 'T': arg_complement = arg_complement + 'A'
+                if arg[i] == 'C': arg_complement = arg_complement + 'G'
+                if arg[i] == 'G': arg_complement = arg_complement + 'C'
+                if arg[i] == 'a': arg_complement = arg_complement + 't'
+                if arg[i] == 't': arg_complement = arg_complement + 'a'
+                if arg[i] == 'c': arg_complement = arg_complement + 'g'
+                if arg[i] == 'g': arg_complement = arg_complement + 'c' 
+            print(arg_complement)
+    if args[-1] == 'reverse_complement':
+        for arg in args[0:-1]:
+            arg_complement = ''
+	    for i in range(len(arg)):
+                if arg[i] == 'A': arg_complement = arg_complement + 'T'
+                if arg[i] == 'T': arg_complement = arg_complement + 'A'
+                if arg[i] == 'C': arg_complement = arg_complement + 'G'
+                if arg[i] == 'G': arg_complement = arg_complement + 'C'
+                if arg[i] == 'a': arg_complement = arg_complement + 't'
+                if arg[i] == 't': arg_complement = arg_complement + 'a'
+                if arg[i] == 'c': arg_complement = arg_complement + 'g'
+                if arg[i] == 'g': arg_complement = arg_complement + 'c' 
+            print(arg_complement[::-1])
+
+"""
+This function run_dna_rna_tools analyses and transformes DNA and RNA sequences.
+Arguments:
+some sequenses: one, two or more.
+The last argument is a method that gives a command to function what to do.
+Methods: 
+is_nucleic_acid    - checks is the sequenses valid or not
+transcribe         - returns transcribed seqquenses
+reverse            - returns reversed sequences
+complement         - returns complementary sequenses
+reverse_complement - returns reversed complementary sequenses 
+
